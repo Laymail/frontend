@@ -63,9 +63,9 @@ export default function DashboardPage() {
               {userLoading ? "..." : formatCredits((user?.credits || 0) + (user?.appsumo_credits || 0))}
             </div>
             <div className="mt-3 space-y-1">
-              {user?.appsumo_credits > 0 && (
+              {(user?.appsumo_credits ?? 0) > 0 && (
                 <p className="text-xs text-muted-foreground">
-                  AppSumo: {formatCredits(user.appsumo_credits)} (resets monthly)
+                  AppSumo: {formatCredits(user?.appsumo_credits ?? 0)} (resets monthly)
                 </p>
               )}
               <p className="text-xs text-muted-foreground">

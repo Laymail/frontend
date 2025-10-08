@@ -101,13 +101,13 @@ export default function JobDetailPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          {getStatusIcon(currentJob.state)}
+          {currentJob && getStatusIcon(currentJob.state)}
           <div>
             <h1 className="text-3xl font-bold">
-              {currentJob.name || `Job ${currentJob.id.slice(0, 8)}`}
+              {currentJob?.name || `Job ${currentJob?.id?.slice(0, 8) || ''}`}
             </h1>
             <p className="text-muted-foreground mt-1">
-              {getStatusText(currentJob.state)}
+              {currentJob && getStatusText(currentJob.state)}
             </p>
           </div>
         </div>
@@ -119,7 +119,7 @@ export default function JobDetailPage() {
         </Link>
       </div>
 
-      {(currentJob.state === "running" || currentJob.state === "queued") && (
+      {currentJob && (currentJob.state === "running" || currentJob.state === "queued") && (
         <JobProgressBar
           jobId={jobId}
           initialState={currentJob.state}
@@ -134,31 +134,24 @@ export default function JobDetailPage() {
           <dl className="space-y-3 text-sm">
             <div className="flex justify-between">
               <dt className="text-muted-foreground">Job ID:</dt>
-              <dd className="font-mono">{currentJob.jobId.slice(0, 12)}...</dd>
+              <dd className="font-mono">{currentJob?.id?.slice(0, 12)}...</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-muted-foreground">Created:</dt>
-              <dd>{new Date(currentJob.createdAt).toLocaleString()}</dd>
+              <dd>{currentJob?.created_at && new Date(currentJob.created_at).toLocaleString()}</dd>
             </div>
-            {currentJob.started_at && (
+            {currentJob?.started_at && (
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">Started:</dt>
-                <dd>{new Date(currentJob.startedAt).toLocaleString()}</dd>
+                <dd>{new Date(currentJob.started_at).toLocaleString()}</dd>
               </div>
             )}
-            {currentJob.finished_at && (
+            {currentJob?.finished_at && (
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">Finished:</dt>
-                <dd>{new Date(currentJob.finishedAt).toLocaleString()}</dd>
+                <dd>{new Date(currentJob.finished_at).toLocaleString()}</dd>
               </div>
             )}
-            <div className="flex justify-between">
-              <dt className="text-muted-foreground">Notification Email:</dt>
-              <dd className="flex items-center gap-1">
-                <Mail className="h-3 w-3" />
-                {currentJob.notifyEmail}
-              </dd>
-            </div>
           </dl>
         </div>
 
@@ -167,31 +160,31 @@ export default function JobDetailPage() {
           <dl className="space-y-3">
             <div className="flex justify-between items-center pb-3 border-b">
               <dt className="text-muted-foreground text-sm">Total Emails:</dt>
-              <dd className="text-2xl font-bold">{currentJob.totalCount}</dd>
+              <dd className="text-2xl font-bold">{currentJob?.total_count || 0}</dd>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <dt className="text-xs text-muted-foreground mb-1">Valid</dt>
                 <dd className="text-2xl font-semibold text-green-600">
-                  {currentJob.validCount}
+                  {currentJob?.valid_count || 0}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs text-muted-foreground mb-1">Invalid</dt>
                 <dd className="text-2xl font-semibold text-red-600">
-                  {currentJob.invalidCount}
+                  {currentJob?.invalid_count || 0}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs text-muted-foreground mb-1">Risky</dt>
                 <dd className="text-2xl font-semibold text-yellow-600">
-                  {currentJob.riskyCount}
+                  {currentJob?.risky_count || 0}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs text-muted-foreground mb-1">Unknown</dt>
                 <dd className="text-2xl font-semibold text-gray-600">
-                  {currentJob.unknownCount}
+                  {currentJob?.unknown_count || 0}
                 </dd>
               </div>
             </div>
@@ -199,34 +192,34 @@ export default function JobDetailPage() {
         </div>
       </div>
 
-      {currentJob.state === "completed" && (
+      {currentJob?.state === "completed" && (
         <div className="rounded-lg border bg-card p-6">
           <h3 className="font-semibold mb-4">Download Results</h3>
           <p className="text-sm text-muted-foreground mb-4">
             Download the verification results in CSV format. Download links are
             valid for 7 days. You'll also receive an email with these links.
           </p>
-          {currentJob.downloadUrls ? (
+          {currentJob.download_urls ? (
             <div className="flex flex-wrap gap-3">
-              <a href={currentJob.downloadUrls.all} download>
+              <a href={currentJob.download_urls.all} download>
                 <Button>
                   <Download className="mr-2 h-4 w-4" />
                   Download All Results
                 </Button>
               </a>
-              <a href={currentJob.downloadUrls.verified} download>
+              <a href={currentJob.download_urls.verified} download>
                 <Button variant="outline">
                   <Download className="mr-2 h-4 w-4" />
                   Valid Only
                 </Button>
               </a>
-              <a href={currentJob.downloadUrls.unverified} download>
+              <a href={currentJob.download_urls.unverified} download>
                 <Button variant="outline">
                   <Download className="mr-2 h-4 w-4" />
                   Invalid Only
                 </Button>
               </a>
-              <a href={currentJob.downloadUrls.report} download>
+              <a href={currentJob.download_urls.report} download>
                 <Button variant="outline">
                   <Download className="mr-2 h-4 w-4" />
                   JSON Report
@@ -241,7 +234,7 @@ export default function JobDetailPage() {
         </div>
       )}
 
-      {currentJob.state === "failed" && (
+      {currentJob?.state === "failed" && (
         <div className="rounded-lg border border-red-200 bg-red-50 p-6">
           <h3 className="font-semibold text-red-900 mb-2">Job Failed</h3>
           <p className="text-sm text-red-700">

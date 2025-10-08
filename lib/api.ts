@@ -8,6 +8,9 @@ export interface User {
   name: string | null;
   plan: "free" | "starter" | "pro" | "enterprise";
   credits: number;
+  appsumo_credits: number;
+  appsumo_credits_limit: number;
+  appsumo_codes_count: number;
   subscription_status: string | null;
   created_at: string;
 }
@@ -38,6 +41,12 @@ export interface Job {
   created_at: string;
   started_at: string | null;
   finished_at: string | null;
+  download_urls?: {
+    all: string;
+    verified: string;
+    unverified: string;
+    report: string;
+  };
 }
 
 export interface PaymentOrder {
