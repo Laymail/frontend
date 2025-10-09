@@ -10,7 +10,7 @@ import { Providers } from "./providers";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "EmailVerifier - Professional Email Validation Service",
+  title: "VerfMail - Professional Email Validation Service",
   description:
     "Verify email addresses with advanced deliverability checks, DNSBL validation, and ESP-specific rules",
 };

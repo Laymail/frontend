@@ -9,7 +9,7 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <Mail className="h-6 w-6 text-primary" />
-              <span className="text-xl font-bold">EmailVerifier</span>
+              <span className="text-xl font-bold">VerfMail</span>
             </div>
             <p className="text-sm text-muted-foreground">
               Professional email verification service for businesses of all sizes.
@@ -102,7 +102,7 @@ export function Footer() {
 
         <div className="border-t mt-8 pt-8 text-center text-sm text-muted-foreground">
           <p>
-            © {new Date().getFullYear()} EmailVerifier. All rights reserved.
+            © {new Date().getFullYear()} VerfMail. All rights reserved.
           </p>
         </div>
       </div>

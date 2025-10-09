@@ -76,7 +76,7 @@ export default function NewHomePage() {
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
           <div className="flex items-center gap-2">
             <Mail className="h-6 w-6 text-primary" />
-            <span className="text-xl font-bold">EmailVerifier</span>
+            <span className="text-xl font-bold">VerfMail</span>
           </div>
           <nav className="flex items-center gap-4">
             {isSignedIn ? (
@@ -255,7 +255,7 @@ export default function NewHomePage() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
               <h2 className="text-4xl font-bold mb-4">
-                Why Choose EmailVerifier?
+                Why Choose VerfMail?
               </h2>
               <p className="text-xl text-muted-foreground">
                 Premium features without the premium price tag
@@ -381,7 +381,7 @@ export default function NewHomePage() {
                     <th className="text-left p-4 font-semibold">Feature</th>
                     <th className="p-4 bg-primary/5">
                       <div className="font-bold text-primary text-lg">
-                        EmailVerifier
+                        VerfMail
                       </div>
                       <div className="text-sm text-muted-foreground">(Us)</div>
                     </th>
@@ -499,7 +499,7 @@ export default function NewHomePage() {
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
                       <CheckCircle className="h-5 w-5 text-green-600" />
-                      EmailVerifier
+                      VerfMail
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
