@@ -45,7 +45,7 @@ export default function JobDetailPage() {
     },
   });
 
-  const currentJob = statusData || job;
+  const currentJob: any = statusData || job;
 
   const getStatusIcon = (state: string) => {
     switch (state) {
