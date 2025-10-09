@@ -123,8 +123,8 @@ export default function JobDetailPage() {
         <JobProgressBar
           jobId={jobId}
           initialState={currentJob.state}
-          initialProcessed={currentJob.processed_count}
-          initialTotal={currentJob.total_count}
+          initialProcessed={currentJob.processedCount}
+          initialTotal={currentJob.totalCount}
         />
       )}
 
@@ -134,22 +134,22 @@ export default function JobDetailPage() {
           <dl className="space-y-3 text-sm">
             <div className="flex justify-between">
               <dt className="text-muted-foreground">Job ID:</dt>
-              <dd className="font-mono">{currentJob?.id?.slice(0, 12)}...</dd>
+              <dd className="font-mono">{currentJob?.jobId?.slice(0, 12)}...</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-muted-foreground">Created:</dt>
-              <dd>{currentJob?.created_at && new Date(currentJob.created_at).toLocaleString()}</dd>
+              <dd>{currentJob?.createdAt && new Date(currentJob.createdAt).toLocaleString()}</dd>
             </div>
-            {currentJob?.started_at && (
+            {currentJob?.startedAt && (
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">Started:</dt>
-                <dd>{new Date(currentJob.started_at).toLocaleString()}</dd>
+                <dd>{new Date(currentJob.startedAt).toLocaleString()}</dd>
               </div>
             )}
-            {currentJob?.finished_at && (
+            {currentJob?.finishedAt && (
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">Finished:</dt>
-                <dd>{new Date(currentJob.finished_at).toLocaleString()}</dd>
+                <dd>{new Date(currentJob.finishedAt).toLocaleString()}</dd>
               </div>
             )}
           </dl>
@@ -160,31 +160,31 @@ export default function JobDetailPage() {
           <dl className="space-y-3">
             <div className="flex justify-between items-center pb-3 border-b">
               <dt className="text-muted-foreground text-sm">Total Emails:</dt>
-              <dd className="text-2xl font-bold">{currentJob?.total_count || 0}</dd>
+              <dd className="text-2xl font-bold">{currentJob?.totalCount || 0}</dd>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <dt className="text-xs text-muted-foreground mb-1">Valid</dt>
                 <dd className="text-2xl font-semibold text-green-600">
-                  {currentJob?.valid_count || 0}
+                  {currentJob?.validCount || 0}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs text-muted-foreground mb-1">Invalid</dt>
                 <dd className="text-2xl font-semibold text-red-600">
-                  {currentJob?.invalid_count || 0}
+                  {currentJob?.invalidCount || 0}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs text-muted-foreground mb-1">Risky</dt>
                 <dd className="text-2xl font-semibold text-yellow-600">
-                  {currentJob?.risky_count || 0}
+                  {currentJob?.riskyCount || 0}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs text-muted-foreground mb-1">Unknown</dt>
                 <dd className="text-2xl font-semibold text-gray-600">
-                  {currentJob?.unknown_count || 0}
+                  {currentJob?.unknownCount || 0}
                 </dd>
               </div>
             </div>
@@ -199,27 +199,27 @@ export default function JobDetailPage() {
             Download the verification results in CSV format. Download links are
             valid for 7 days. You'll also receive an email with these links.
           </p>
-          {currentJob.download_urls ? (
+          {currentJob.downloadUrls ? (
             <div className="flex flex-wrap gap-3">
-              <a href={currentJob.download_urls.all} download>
+              <a href={currentJob.downloadUrls.all} download>
                 <Button>
                   <Download className="mr-2 h-4 w-4" />
                   Download All Results
                 </Button>
               </a>
-              <a href={currentJob.download_urls.verified} download>
+              <a href={currentJob.downloadUrls.verified} download>
                 <Button variant="outline">
                   <Download className="mr-2 h-4 w-4" />
                   Valid Only
                 </Button>
               </a>
-              <a href={currentJob.download_urls.unverified} download>
+              <a href={currentJob.downloadUrls.unverified} download>
                 <Button variant="outline">
                   <Download className="mr-2 h-4 w-4" />
                   Invalid Only
                 </Button>
               </a>
-              <a href={currentJob.download_urls.report} download>
+              <a href={currentJob.downloadUrls.report} download>
                 <Button variant="outline">
                   <Download className="mr-2 h-4 w-4" />
                   JSON Report
