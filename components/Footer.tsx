@@ -90,10 +90,10 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="mailto:hello@laycal.co"
+                  href="mailto:support@verfmail.com"
                   className="text-muted-foreground hover:text-primary"
                 >
-                  hello@laycal.co
+                  support@verfmail.com
                 </a>
               </li>
             </ul>

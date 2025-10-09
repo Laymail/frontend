@@ -237,10 +237,16 @@ export default function JobDetailPage() {
       {currentJob?.state === "failed" && (
         <div className="rounded-lg border border-red-200 bg-red-50 p-6">
           <h3 className="font-semibold text-red-900 mb-2">Job Failed</h3>
-          <p className="text-sm text-red-700">
+          <p className="text-sm text-red-700 mb-3">
             This job encountered an error during processing. Please try again or
             contact support if the problem persists.
           </p>
+          <a
+            href="mailto:support@verfmail.com"
+            className="text-sm text-red-900 hover:underline font-medium"
+          >
+            Contact Support →
+          </a>
         </div>
       )}
     </div>

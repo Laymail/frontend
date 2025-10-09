@@ -215,10 +215,10 @@ export default function PrivacyPolicyPage() {
             <p className="text-muted-foreground mt-4">
               To exercise these rights, contact us at{" "}
               <a
-                href="mailto:hello@laycal.co"
+                href="mailto:support@verfmail.com"
                 className="text-primary hover:underline"
               >
-                hello@laycal.co
+                support@verfmail.com
               </a>
             </p>
           </section>
@@ -309,10 +309,10 @@ export default function PrivacyPolicyPage() {
               <p className="text-muted-foreground">
                 <strong>Email:</strong>{" "}
                 <a
-                  href="mailto:hello@laycal.co"
+                  href="mailto:support@verfmail.com"
                   className="text-primary hover:underline"
                 >
-                  hello@laycal.co
+                  support@verfmail.com
                 </a>
               </p>
               <p className="text-muted-foreground mt-2">

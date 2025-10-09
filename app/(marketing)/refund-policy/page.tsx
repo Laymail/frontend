@@ -94,10 +94,10 @@ export default function RefundPolicyPage() {
                 <li>
                   <strong>Contact Support:</strong> Email us at{" "}
                   <a
-                    href="mailto:hello@laycal.co"
+                    href="mailto:support@verfmail.com"
                     className="text-primary hover:underline"
                   >
-                    hello@laycal.co
+                    support@verfmail.com
                   </a>{" "}
                   with subject line "Refund Request"
                 </li>
@@ -271,10 +271,10 @@ export default function RefundPolicyPage() {
                 <p className="text-muted-foreground">
                   <strong>Email:</strong>{" "}
                   <a
-                    href="mailto:hello@laycal.co"
+                    href="mailto:support@verfmail.com"
                     className="text-primary hover:underline"
                   >
-                    hello@laycal.co
+                    support@verfmail.com
                   </a>
                 </p>
                 <p className="text-muted-foreground">

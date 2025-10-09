@@ -332,7 +332,7 @@ export default function TermsOfServicePage() {
             <div className="space-y-4">
               <h3 className="text-xl font-medium mb-2">13.1 Informal Resolution</h3>
               <p className="text-muted-foreground">
-                Before filing a formal dispute, please contact us at hello@laycal.co
+                Before filing a formal dispute, please contact us at support@verfmail.com
                 to attempt informal resolution. We commit to responding within 5
                 business days.
               </p>
@@ -371,10 +371,10 @@ export default function TermsOfServicePage() {
               <p className="text-muted-foreground">
                 <strong>Email:</strong>{" "}
                 <a
-                  href="mailto:hello@laycal.co"
+                  href="mailto:support@verfmail.com"
                   className="text-primary hover:underline"
                 >
-                  hello@laycal.co
+                  support@verfmail.com
                 </a>
               </p>
               <p className="text-muted-foreground mt-2">

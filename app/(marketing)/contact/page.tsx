@@ -61,10 +61,10 @@ export default function ContactPage() {
                       Get in touch via email for detailed inquiries
                     </p>
                     <a
-                      href="mailto:hello@laycal.co"
+                      href="mailto:support@verfmail.com"
                       className="text-sm text-primary hover:underline"
                     >
-                      hello@laycal.co
+                      support@verfmail.com
                     </a>
                   </div>
                 </div>
