@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Pacifico } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "sonner";
@@ -8,6 +8,11 @@ import "./globals.css";
 import { Providers } from "./providers";
 
 const inter = Inter({ subsets: ["latin"] });
+export const brittany = Pacifico({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-brittany"
+});
 
 export const metadata: Metadata = {
   title: "VerfMail - Professional Email Validation Service",
@@ -23,7 +28,7 @@ export default function RootLayout({
   return (
     <ClerkProvider>
       <html lang="en">
-        <body className={inter.className}>
+        <body className={`${inter.className} ${brittany.variable}`}>
           <Providers>{children}</Providers>
           <Toaster />
           <ShadcnToaster />

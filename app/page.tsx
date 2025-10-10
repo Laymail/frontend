@@ -76,7 +76,7 @@ export default function NewHomePage() {
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
           <div className="flex items-center gap-2">
             <Mail className="h-6 w-6 text-primary" />
-            <span className="text-xl font-bold">VerfMail</span>
+            <span className="text-2xl font-brittany">VerfMail</span>
           </div>
           <nav className="flex items-center gap-4">
             {isSignedIn ? (

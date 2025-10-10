@@ -16,6 +16,9 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        brittany: ["var(--font-brittany)"],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
